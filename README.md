@@ -450,6 +450,7 @@ speak = False
 listen = False
 
 jarvis_personality = False
+prefer_multi_agent = False
 languages = en zh # List of languages for TTS and potentially routing.
 [BROWSER]
 headless_browser = False
@@ -475,6 +476,7 @@ stealth_mode = False
     *   `listen`: `True` to enable speech-to-text voice input (CLI mode only), `False` to disable.
     *   `work_dir`: **Crucial:** The directory where AgenticSeek will read/write files. **Ensure this path is valid and accessible on your system.**
     *   `jarvis_personality`: `True` to use a more "Jarvis-like" system prompt (experimental), `False` for the standard prompt.
+    *   `prefer_multi_agent`: `True` to always start from the planner agent so tasks are broken down and delegated across multiple specialized agents.
     *   `languages`: A comma-separated list of languages (e.g., `en, zh, fr`). Used for TTS voice selection (defaults to the first) and can assist the LLM router. Avoid too many or very similar languages for router efficiency.
 *   **`[BROWSER]` Section:**
     *   `headless_browser`: `True` to run the automated browser without a visible window (recommended for web interface or non-interactive use). `False` to show the browser window (useful for CLI mode or debugging).

@@ -68,6 +68,7 @@ def initialize_system():
     stealth_mode = config.getboolean('BROWSER', 'stealth_mode')
     personality_folder = "jarvis" if config.getboolean('MAIN', 'jarvis_personality') else "base"
     languages = config["MAIN"]["languages"].split(' ')
+    prefer_multi_agent = config.getboolean('MAIN', 'prefer_multi_agent', fallback=False)
     
     # Force headless mode in Docker containers
     headless = config.getboolean('BROWSER', 'headless_browser')
@@ -135,7 +136,8 @@ def initialize_system():
         tts_enabled=config.getboolean('MAIN', 'speak'),
         stt_enabled=config.getboolean('MAIN', 'listen'),
         recover_last_session=config.getboolean('MAIN', 'recover_last_session'),
-        langs=languages
+        langs=languages,
+        prefer_multi_agent=prefer_multi_agent
     )
     logger.info("Interaction initialized")
     return interaction

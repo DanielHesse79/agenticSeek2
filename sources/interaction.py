@@ -16,7 +16,8 @@ class Interaction:
                  tts_enabled: bool = True,
                  stt_enabled: bool = True,
                  recover_last_session: bool = False,
-                 langs: List[str] = ["en", "zh"]
+                 langs: List[str] = ["en", "zh"],
+                 prefer_multi_agent: bool = False
                 ):
         self.is_active = True
         self.current_agent = None
@@ -24,6 +25,7 @@ class Interaction:
         self.last_answer = None
         self.last_reasoning = None
         self.agents = agents
+        self.prefer_multi_agent = prefer_multi_agent
         self.tts_enabled = tts_enabled
         self.stt_enabled = stt_enabled
         self.recover_last_session = recover_last_session
@@ -151,7 +153,7 @@ class Interaction:
         push_last_agent_memory = False
         if self.last_query is None or len(self.last_query) == 0:
             return False
-        agent = self.router.select_agent(self.last_query)
+        agent = self.router.select_agent(self.last_query, prefer_planner=self.prefer_multi_agent)
         if agent is None:
             return False
         if self.current_agent != agent and self.last_answer is not None:

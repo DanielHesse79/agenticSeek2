@@ -438,15 +438,21 @@ class AgentRouter:
         self.logger.error("Planner agent not found.")
         return None
     
-    def select_agent(self, text: str) -> Agent:
+    def select_agent(self, text: str, prefer_planner: bool = False) -> Agent:
         """
         Select the appropriate agent based on the text.
         Args:
             text (str): The text to select the agent from
+            prefer_planner (bool): If True, always try to use the planner agent for coordination.
         Returns:
             Agent: The selected agent
         """
         assert len(self.agents) > 0, "No agents available."
+        if prefer_planner:
+            planner_agent = self.find_planner_agent()
+            if planner_agent:
+                pretty_print("Multi-agent mode enabled, routing to planner agent.", color="info")
+                return planner_agent
         if len(self.agents) == 1:
             return self.agents[0]
         lang = self.lang_analysis.detect_language(text)
