@@ -22,6 +22,7 @@ async def main():
     stealth_mode = config.getboolean('BROWSER', 'stealth_mode')
     personality_folder = "jarvis" if config.getboolean('MAIN', 'jarvis_personality') else "base"
     languages = config["MAIN"]["languages"].split(' ')
+    prefer_multi_agent = config.getboolean('MAIN', 'prefer_multi_agent', fallback=False)
 
     provider = Provider(provider_name=config["MAIN"]["provider_name"],
                         model=config["MAIN"]["provider_model"],
@@ -58,7 +59,8 @@ async def main():
                               tts_enabled=config.getboolean('MAIN', 'speak'),
                               stt_enabled=config.getboolean('MAIN', 'listen'),
                               recover_last_session=config.getboolean('MAIN', 'recover_last_session'),
-                              langs=languages
+                              langs=languages,
+                              prefer_multi_agent=prefer_multi_agent
                             )
     try:
         while interaction.is_active:
